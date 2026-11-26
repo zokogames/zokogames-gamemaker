@@ -1,5 +1,5 @@
 #define __zoko_sim_init
-/// ZokoGames SDK simulator for NON-HTML5 GameMaker targets (Windows, macOS, Linux, ...). Plugin version 1.8.0.
+/// ZokoGames SDK simulator for NON-HTML5 GameMaker targets (Windows, macOS, Linux, ...). Plugin version 1.8.1.
 /// Add this file to the same extension as zokogames.js and mark it for every platform except HTML5.
 /// It defines the same zoko_* functions and answers through the same Async - Social event layout, so a
 /// game runs unchanged in the IDE. Edit global.zoko_sim_config before calling zoko_init() to tune it
@@ -143,7 +143,7 @@
     return __zoko_sim().environment;
 
 #define zoko_version
-    return "1.8.0";
+    return "1.8.1";
 
 #define zoko_is_qa_tool
     return 0;

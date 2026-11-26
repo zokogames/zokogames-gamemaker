@@ -1,5 +1,5 @@
 /*
- * ZokoGames SDK for GameMaker (HTML5 target). Plugin version 1.8.0 (zoko_version() returns the JS SDK release it targets).
+ * ZokoGames SDK for GameMaker (HTML5 target). Plugin version 1.8.1 (zoko_version() returns the JS SDK release it targets).
  *
  * Add this file to a GameMaker extension, set the SDK script as an extra file/include (see README) and
  * register the functions listed in README.md. Asynchronous functions return a request id (real) and
@@ -197,6 +197,11 @@ function zokoCreateCore(root, getCanvas) {
   var idbStop = null;
   function stopIdbMirror() {
     if (idbStop) { idbStop(); idbStop = null; }
+    // The Unity template and the Godot shells start the mirror themselves and keep its stop function here.
+    if (typeof window.zokoStopMirrorIndexedDB === 'function') {
+      window.zokoStopMirrorIndexedDB();
+      window.zokoStopMirrorIndexedDB = null;
+    }
   }
 
   function simple(mod, fn) {
@@ -523,7 +528,7 @@ function zoko_init() {
 
 function zoko_is_initialized() { return zokoState.initialized ? 1 : 0; }
 function zoko_environment() { return zokoState.snapshot ? zokoState.snapshot.environment : 'disabled'; }
-function zoko_version() { return '1.8.0'; }
+function zoko_version() { return '1.8.1'; }
 function zoko_is_qa_tool() { return zokoState.snapshot && zokoState.snapshot.isQaTool ? 1 : 0; }
 
 /* ---------------------------------------------------------------- ad */

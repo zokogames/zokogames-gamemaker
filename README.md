@@ -4,7 +4,7 @@ A GameMaker extension: `zokogames.js` (HTML5 target, calls the browser SDK `wind
 target, a simulator with the same function names and the same Async - Social events). Asynchronous calls return a request id and answer
 through the **Async - Social** event, where `async_load[? "type"] == "zoko"`.
 
-Version 1.6.2 (written against the JavaScript SDK `@zoko/sdk` 1.6.1). Changes: [CHANGELOG.md](./CHANGELOG.md).
+Version 1.8.1 (written against the JavaScript SDK `@zoko/sdk` 1.8.1). Changes: [CHANGELOG.md](./CHANGELOG.md).
 Status: the JS extension runs in Node against the real SDK and its declarations are checked against the simulator and this
 README, not run in the IDE. Supported export target: HTML5 only. The GX.games (WebAssembly) export is not supported: its runner has no `GMS_API`, so Async - Social events are not delivered. If something fails on first import, send the engine version and the exact error to developer support.
 
@@ -12,6 +12,7 @@ README, not run in the IDE. Supported export target: HTML5 only. The GX.games (W
 
 | Wrapper | ZokoGames SDK |
 |---|---|
+| 1.8.1 | @zoko/sdk 1.8.1 |
 | 1.8.0 | @zoko/sdk 1.8.0 |
 | 1.7.0 | @zoko/sdk 1.7.0 |
 | 1.6.2 | @zoko/sdk 1.6.1 |
@@ -189,6 +190,7 @@ Every member of the JavaScript SDK is available. Names follow GML snake_case wit
 | `achievements.list` | `zoko_achievements_list()` | `result` is a JSON array of `{ key, name, description, iconUrl, points, hidden, unlocked, unlockedAt }`. |
 | `achievements.unlock` | `zoko_achievements_unlock(key)` | `result` is `{ ok: true, unlocked, achievement }` or `{ ok: false, reason }` (`guest`, `not_found`, `not_live`, `rate_limited`, `error`); `invalidArgument` for a malformed key. |
 | `achievements.onUnlock` | Social event `achievement_unlocked` | `result` is the achievement JSON. |
+| `debug.integrationReport` | Not wrapped in GML: the summary prints to the browser console by itself | SDK 1.9.0. Local mode and `?sdk_debug=true` only; the browser console shows the analytics integration check a few seconds after the last call. |
 
 `zoko_version()` returns the JS SDK version the extension was written against. Functions to declare in the extension:
 

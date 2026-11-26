@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1 (2026-11-26)
+
+- Written against JavaScript SDK 1.8.1 (scores sealed on the portal's clock); no API change.
+
 ## 1.8.0 (2026-11-25)
 
 - Fix: the editor simulator rejected an empty `encryptedScore` in `submitScore` with `invalidArgument`; like the SDK, it now accepts it (the value for a leaderboard without an encryption key).
